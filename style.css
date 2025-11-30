@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Poppins:wght@600&display=swap');
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #28a745;
+    --danger-color: #dc3545;
+    --background-color: #1e1e2f; /* Dark background */
+    --card-bg: #2f3542; /* Slightly lighter card */
+    --text-color: #f0f0f0;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.5s;
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow-color);
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* --- Timer and Score Layout (Flexbox) --- */
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 1.2em;
+}
+
+#timer-display, .score-area {
+    padding: 8px 15px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+#timer-display {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+/* --- Flashcard Styling --- */
+#flashcard {
+    background-color: #1a1a2e; /* Darker interior */
+    border: 3px solid var(--primary-color);
+    padding: 50px 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+#question-text {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+#topic-hint {
+    font-size: 1em;
+    color: #90a4ae;
+}
+
+/* --- Input and Button --- */
+#answer-input {
+    width: 70%;
+    padding: 12px;
+    margin: 0 auto 20px auto;
+    font-size: 1.3em;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    border-radius: 5px 5px 0 0;
+}
+
+#answer-input:focus {
+    outline: none;
+    border-bottom-color: var(--primary-color);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+button:hover:not(:disabled) {
+    background-color: #1e7e34;
+    transform: scale(1.05);
+}
+
+button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* --- Feedback Animation Classes --- */
+#feedback {
+    font-size: 1.5em;
+    font-weight: bold;
+    height: 30px;
+    margin-top: 10px;
+}
+
+/* Correct Answer Animation (Pulse Green) */
+.correct-pulse {
+    animation: pulse-correct 0.3s ease-in-out;
+    color: var(--secondary-color);
+}
+
+@keyframes pulse-correct {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; color: limegreen; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Incorrect Answer Animation (Shake Red) */
+.incorrect-shake {
+    animation: shake 0.5s;
+    color: var(--danger-color);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}

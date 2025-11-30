@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Math Flashcard Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Advanced Math Quickfire</h1>
+        <div id="game-area">
+            <div id="timer-display">Time Left: <span id="timer">60</span>s</div>
+            
+            <div id="flashcard">
+                <p id="question-text">Press START to begin.</p>
+                <div id="topic-hint">Topic: General Arithmetic</div>
+            </div>
+
+            <input type="text" id="answer-input" placeholder="Your Answer" disabled>
+            <button id="start-button">START GAME</button>
+            <p id="feedback"></p>
+
+            <div class="score-area">
+                <p>Score: <span id="score">0</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
